@@ -24,6 +24,9 @@
 | pick(brain, event, track, index), which a pick calls in place of the
 | entry's open(); the menu closes first, so pick may open another list.
 | Holding a track key opens the menu at its root, as before.
+| From 5.4-pv1 a mod's key handler may open the menu too, at its root, as
+| the hold does: core_menu_show(track), and core_menu_shown() says whether
+| it is open (a gesture of a mod's own: docs/ADAPTING.md, "The Mod Menu").
 | In the menu: the arrows or any knob move, YES or trig key N picks, NO or
 | holding a track key again closes, a page key (TRIG ... LFO) closes and
 | goes on to its page; PLAY, STOP, FUNC and the track keys still work.
@@ -243,6 +246,40 @@ core_menu_open:
         moveq   #1, %d0
         move.b  %d0, menu_open
 3:      rts
+
+| core_menu_show(track) -> 1 when the menu opened, 0 when it has no
+| entries: the menu at its root, as a hold of track key T1 + track (0-3;
+| anything else is 0) opens it. C convention, from the UI task (an ev_key
+| handler); the caller takes the key. From 5.4-pv1.
+        .globl  core_menu_show
+core_menu_show:
+        bsr.w   menu_root
+        bsr.s   menu_count
+        tst.l   %d0
+        beq.s   3f                      | none: no menu, d0 0
+        moveq   #0, %d1
+        move.b  menu_sel, %d1
+        cmp.l   %d0, %d1
+        bcs.s   1f
+        clr.b   menu_sel
+1:      move.l  4(%sp), %d0             | the track, 0-3
+        moveq   #3, %d1
+        cmp.l   %d1, %d0
+        bls.s   2f
+        moveq   #0, %d0
+2:      move.b  %d0, menu_track
+        clr.l   enc_acc
+        moveq   #1, %d0
+        move.b  %d0, menu_open
+3:      rts
+
+| core_menu_shown() -> 1 while the menu (or a submenu) is open, else 0.
+| From 5.4-pv1.
+        .globl  core_menu_shown
+core_menu_shown:
+        moveq   #0, %d0
+        move.b  menu_open, %d0
+        rts
 
 | menu_count -> d0 = the entries in the list shown (core_menu, or a
 | submenu's).

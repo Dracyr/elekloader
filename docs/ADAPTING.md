@@ -3546,6 +3546,16 @@ root, so `pick` may open another list. NO closes a submenu like the menu, and
 holding a track key always opens the root. The machines mod's MACHINES
 entry opens one (below).
 
+**From a key handler (core-dn1 5.4-pv1).** A mod with a gesture of its own
+opens the menu at its root with `int core_menu_show(int track)`, from its
+`ev_key` handler (the UI task), and takes the key: it returns 1 when the
+menu opened, 0 when there are no entries. `track` (0-3, anything else 0)
+is the one the entries' `open()` gets. `int core_menu_shown(void)` says
+whether the menu, or a submenu, is open. Keys reach `ev_key` only when the
+open menu let them go on (a page key closes it first), so a mod that wants
+its gesture to close the menu again keeps its own note of `core_menu_shown`
+from `ev_tick`. The hold works as before.
+
 ### Synth and filter machines (machines-dn2 0.1, Digitone II)
 
 The experimental `machines-dn2` companion adds external synths in

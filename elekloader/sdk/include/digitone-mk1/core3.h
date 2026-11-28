@@ -188,6 +188,12 @@ struct core_menu_item {             /* core_menu: the Mod Menu's entries */
 extern void core_menu_open(const void *const *list, int32_t sel,
                            void (*pick)(void *brain, void *event, int32_t track, int32_t index));
 
+/* 5.4-pv1: from an ev_key handler, open the Mod Menu at its root as a hold of track key T1 + track (0-3,
+ * else 0) does; the caller takes the key. -> 1 opened, 0 no entries. core_menu_shown: 1 while it (or a
+ * submenu) is open. */
+extern int32_t core_menu_show(int32_t track);
+extern int32_t core_menu_shown(void);
+
 /* core_param_override: a mod answering for a stock parameter, while it wants to (from 3.1). ui returns a UI
  * record (84 bytes, the stock layout: the value text's formatter at +0x14, the knob graphic) or 0 for
  * the stock one. name returns the short label for field 0x30, or 0 for stock. In 5.2 the LFO list and

@@ -95,6 +95,10 @@ the Digitone needs it. On its own it changes nothing the unit does.
     edit reloads them.
   - `core_menu_open(list, sel, pick)` ([menu.s](menu.s)): an entry's open()
     shows a list of its own in the Mod Menu's grid, a submenu.
+  - **5.4-pv1 (a fork of 5.4):** `core_menu_show(track)` and
+    `core_menu_shown()` ([menu.s](menu.s)): a mod's key handler opens the
+    Mod Menu at its root, for a gesture of its own; the hold is unchanged
+    (docs/ADAPTING.md, "The Mod Menu").
   - Six more firmware locations: `fw_voices`, `fw_voice_track`,
     `fw_gate_on`, `fw_active_track`, `fw_params` and `fw_uirecs`.
 

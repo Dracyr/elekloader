@@ -770,8 +770,9 @@ CORE_DN411 = ['core_row_add', 'core_row_new']   # 4.1.1's: the SETTINGS rows' st
 # 4.2's: the pages' knob turns and values, the voice once it has its locks (five sites, three tables)
 CORE_DN42 = ['core_param_turn', 'core_param_value', 'core_param_value58', 'core_param_value_syn', 'core_voice_ready',
              'fw_voice_locks', 'fw_voice_locked', 'fw_param_uirec']
-# 5.2's: page lists and LFO destination names (four sites)
-CORE_DN52 = ['core_page_list', 'core_views', 'core_lfo_list', 'core_lfo_compact', 'core_lfo_group', 'core_lfo_name']
+# 5.2's: page lists and LFO destination names (four sites), plus 5.4-pv1's Mod Menu calls
+CORE_DN52 = ['core_page_list', 'core_views', 'core_lfo_list', 'core_lfo_compact', 'core_lfo_group', 'core_lfo_name',
+             'core_menu_show', 'core_menu_shown']
 COLL_DN42 = ['ev_param_turn', 'ev_param_value', 'ev_voice_ready']
 CORE_DN3 = ['core_note_queue', 'core_audio_caps', 'core_key_leds', 'core_menu_open', 'core_midi_cc', 'core_midi_pc', 'core_param_short',
             'core_param_ui_make', 'core_render_master', 'core_render_params', 'core_render_voices', 'core_sound_set',
